@@ -1,0 +1,21 @@
+{
+  "AppName": "Drive Icons Setter",
+  "EntryScript": "src\\Drive-Icons-Setter.ps1",
+  "Icon": "assets\\Drive-Icons-Setter.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for putting your own icons on your drives in File Explorer",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Drive-Icons-Setter.ps1": "src\\Drive-Icons-Setter.ps1",
+      "New-DriveIconsSetterShortcut.ps1": "src\\New-DriveIconsSetterShortcut.ps1",
+      "Drive Icons Setter.cmd": "release\\Drive Icons Setter.cmd",
+      "assets\\Drive-Icons-Setter.ico": "assets\\Drive-Icons-Setter.ico",
+      "assets\\Drive-Icons-Setter.png": "assets\\Drive-Icons-Setter.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-DriveIconsSetterShortcut.ps1"
+  }
+}

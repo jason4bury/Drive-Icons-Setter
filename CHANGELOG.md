@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with versions numbered
+`<major>.<minor>` and a two-digit minor (v1.00, v1.01 ... v1.10) to match the release folder names.
+
+## [Unreleased]
+
+## [1.00] - 2026-12-15
+First release.
+
+### Added
+- Lists every drive (icon, name, type, free space) and letters set up for drives that aren't plugged in.
+- Gives a drive your own icon from a picture (made into a multi-size .ico), an .ico file, or a Windows icon or any program's icon.
+- Name in File Explorer for a drive, without renaming the drive.
+- Everyone on this PC (Windows' DriveIcons key, one admin prompt per change) or Just me (no admin); icons set up before are shown with where they come from.
+- Use Windows' own icon, Restart Explorer, Look again (F5), Help (F1), Light/Dark/same as Windows.
