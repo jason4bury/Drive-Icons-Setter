@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.01] - 2026-12-25
+
+### Changed
+- **Help** now names every button: Drives and devices, More Windows icons, Open another file..., Use this icon and Look again.
+
 ## [1.00] - 2026-12-15
 First release.
 

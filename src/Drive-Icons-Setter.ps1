@@ -33,7 +33,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Drive Icons Setter v<version>".
 $script:AppName     = 'Drive Icons Setter'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for putting your own icons on your drives in File Explorer'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Drive-Icons-Setter'
@@ -612,6 +612,7 @@ Drive Icons Setter puts your own icon on any drive in File Explorer (This PC, th
 CHOOSING AN ICON
 Choose a picture or icon file takes a picture (PNG, JPG, BMP, GIF or TIFF) or an .ico file. A picture is made into a proper icon for you: it's fitted into a square without being stretched, see-through parts stay see-through, and it's saved in every size Windows uses, so it looks sharp from the small side-panel icon up to Extra large icons. PNG pictures with a see-through background look best.
 Pick a Windows icon shows the icons that come with Windows (drives, discs, folders, devices and lots more). You can also open a program (.exe) or icon library (.dll or .icl) of your own there and pick one of its icons.
+At the top of that window, Drives and devices, Windows icons and More Windows icons show Windows' own sets of icons, and Open another file... opens a program or icon library of your own. Click an icon and press Use this icon (or double-click it).
 The icon you choose is copied into the app's own icons folder, so it keeps working if you move or delete the picture you chose. Windows' own icons are used straight from Windows. Icons you set up before (by hand or with another program) are shown with where they come from, and are left where they are.
 
 PUTTING IT BACK
@@ -621,7 +622,7 @@ NAME IN FILE EXPLORER
 Type a name and press Save name to change the name File Explorer shows for the drive, for example Photos instead of New Volume. This only changes what you see: the drive's own name (its label) isn't changed, so other PCs still see the old one. Clear the box and press Save name to go back to the drive's own name.
 
 DRIVES THAT AREN'T PLUGGED IN
-Icons go with the drive letter, not the drive. So a USB drive that's E: today gets E:'s icon, and a different USB drive given E: tomorrow gets the same icon. To set up a letter for a drive that isn't plugged in now, choose the letter under the list and press Add letter. Letters you've set up that have no drive right now show as Not plugged in.
+Icons go with the drive letter, not the drive. So a USB drive that's E: today gets E:'s icon, and a different USB drive given E: tomorrow gets the same icon. To set up a letter for a drive that isn't plugged in now, choose the letter under the list and press Add letter. Letters you've set up that have no drive right now show as Not plugged in. Look again (F5) looks for drives again, for example after you plug one in.
 
 FILE EXPLORER NOT SHOWING IT YET?
 The app tells File Explorer about each change straight away, and new File Explorer windows usually show it at once. If an old icon sticks, press Restart Explorer at the top: it closes and reopens File Explorer and the taskbar (your files and programs aren't touched, but open File Explorer windows close).
