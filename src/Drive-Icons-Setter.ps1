@@ -33,7 +33,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Drive Icons Setter v<version>".
 $script:AppName     = 'Drive Icons Setter'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for putting your own icons on your drives in File Explorer'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Drive-Icons-Setter'
@@ -134,7 +134,7 @@ function Test-DarkLook {
         'Dark' { return $true }
         'System' {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }   # no Windows look setting to read: use the light look
         }
         default { return $false }
     }
@@ -720,7 +720,7 @@ function ConvertFrom-HIcon([IntPtr]$Handle) {
     try {
         $b = [Windows.Interop.Imaging]::CreateBitmapSourceFromHIcon($Handle, [Windows.Int32Rect]::Empty, [Windows.Media.Imaging.BitmapSizeOptions]::FromEmptyOptions())
         $b.Freeze(); return $b
-    } catch { return $null } finally { [void][DriveIcons.Native]::DestroyIcon($Handle) }
+    } catch { return $null <# not an icon Windows can draw #> } finally { [void][DriveIcons.Native]::DestroyIcon($Handle) }
 }
 #endregion NATIVE
 
@@ -752,7 +752,7 @@ function Get-IconFileImage([string]$Path, [int]$Size) {
         $pick = @($frames | Where-Object { $_.PixelWidth -ge $Size }) | Select-Object -First 1
         if (-not $pick) { $pick = $frames[-1] }
         $pick.Freeze(); return $pick
-    } catch { return $null }
+    } catch { return $null }   # not an icon file that can be read: no preview
 }
 
 function Get-SpecImage([string]$Spec, [int]$Size = 96) {
@@ -766,7 +766,7 @@ function Get-SpecImage([string]$Spec, [int]$Size = 96) {
 
 function Get-ShellDriveImage([string]$Letter, [bool]$Big) {
     <# The icon File Explorer shows for the drive now (Windows' own one when none is set). #>
-    try { return ConvertFrom-HIcon ([DriveIcons.Native]::ShellIcon("$($Letter):\", $Big)) } catch { return $null }
+    try { return ConvertFrom-HIcon ([DriveIcons.Native]::ShellIcon("$($Letter):\", $Big)) } catch { return $null }   # no icon from File Explorer: none shown
 }
 
 function ConvertTo-PngBytes([Windows.Media.Imaging.BitmapSource]$Image) {
@@ -1024,7 +1024,7 @@ function Get-DriveList {
     } else {
         foreach ($d in [IO.DriveInfo]::GetDrives()) {
             $ready = $false; $label = ''; $total = 0; $free = 0
-            try { $ready = $d.IsReady } catch { $ready = $false }
+            try { $ready = $d.IsReady } catch { $ready = $false }   # a drive that can't be asked counts as not ready
             if ($ready) { try { $label = $d.VolumeLabel; $total = [double]$d.TotalSize; $free = [double]$d.AvailableFreeSpace } catch { Write-Verbose "no size for $($d.Name)" } }
             [pscustomobject]@{ Letter = $d.Name.Substring(0, 1).ToUpperInvariant(); Type = [string]$d.DriveType; Ready = $ready; Label = $label; Total = $total; Free = $free }
         }
@@ -1100,7 +1100,7 @@ function Show-IconPicker {
         $pk = $script:Pick
         $l = $pk.Window.FindName('PkList'); $l.Items.Clear()
         $pk.File = $File
-        $n = 0; try { $n = [DriveIcons.Native]::IconCount($File) } catch { $n = 0 }
+        $n = 0; try { $n = [DriveIcons.Native]::IconCount($File) } catch { $n = 0 }   # not a file with icons in it: the list stays empty
         $pk.Window.FindName('PkFile').Text = if ($n -gt 0) { "$File  ·  $n icons" } else { "$File  ·  no icons in this file" }
         $pk.Window.Cursor = [Windows.Input.Cursors]::Wait
         try {
