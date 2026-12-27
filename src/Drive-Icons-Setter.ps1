@@ -33,7 +33,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Drive Icons Setter v<version>".
 $script:AppName     = 'Drive Icons Setter'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for putting your own icons on your drives in File Explorer'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Drive-Icons-Setter'
@@ -606,63 +606,115 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Drive Icons Setter puts your own icon on any drive in File Explorer (This PC, the side panel and Open/Save boxes), and can give it a name of your own too. Pick a drive on the left, then choose its new icon on the right.
-
-CHOOSING AN ICON
-Choose a picture or icon file takes a picture (PNG, JPG, BMP, GIF or TIFF) or an .ico file. A picture is made into a proper icon for you: it's fitted into a square without being stretched, see-through parts stay see-through, and it's saved in every size Windows uses, so it looks sharp from the small side-panel icon up to Extra large icons. PNG pictures with a see-through background look best.
-Pick a Windows icon shows the icons that come with Windows (drives, discs, folders, devices and lots more). You can also open a program (.exe) or icon library (.dll or .icl) of your own there and pick one of its icons.
-At the top of that window, Drives and devices, Windows icons and More Windows icons show Windows' own sets of icons, and Open another file... opens a program or icon library of your own. Click an icon and press Use this icon (or double-click it).
+## Choosing an icon
+- Choose a picture or icon file takes a picture (PNG, JPG, BMP, GIF or TIFF) or an .ico file. A picture is made into a proper icon for you: it's fitted into a square without being stretched, see-through parts stay see-through, and it's saved in every size Windows uses, so it looks sharp from the small side-panel icon up to Extra large icons. PNG pictures with a see-through background look best.
+- Pick a Windows icon shows the icons that come with Windows (drives, discs, folders, devices and lots more). You can also open a program (.exe) or icon library (.dll or .icl) of your own there and pick one of its icons.
+- At the top of that window, Drives and devices, Windows icons and More Windows icons show Windows' own sets of icons, and Open another file... opens a program or icon library of your own. Click an icon and press Use this icon (or double-click it).
 The icon you choose is copied into the app's own icons folder, so it keeps working if you move or delete the picture you chose. Windows' own icons are used straight from Windows. Icons you set up before (by hand or with another program) are shown with where they come from, and are left where they are.
-
-PUTTING IT BACK
+## Putting it back
 Use Windows' own icon takes your icon off that drive. The drive looks as it did before.
 
-NAME IN FILE EXPLORER
+=== Names and drives
+## Name in File Explorer
 Type a name and press Save name to change the name File Explorer shows for the drive, for example Photos instead of New Volume. This only changes what you see: the drive's own name (its label) isn't changed, so other PCs still see the old one. Clear the box and press Save name to go back to the drive's own name.
-
-DRIVES THAT AREN'T PLUGGED IN
-Icons go with the drive letter, not the drive. So a USB drive that's E: today gets E:'s icon, and a different USB drive given E: tomorrow gets the same icon. To set up a letter for a drive that isn't plugged in now, choose the letter under the list and press Add letter. Letters you've set up that have no drive right now show as Not plugged in. Look again (F5) looks for drives again, for example after you plug one in.
-
-FILE EXPLORER NOT SHOWING IT YET?
+## Drives that aren't plugged in
+Icons go with the drive letter, not the drive. So a USB drive that's E: today gets E:'s icon, and a different USB drive given E: tomorrow gets the same icon.
+- To set up a letter for a drive that isn't plugged in now, choose the letter under the list and press Add letter.
+- Letters you've set up that have no drive right now show as Not plugged in.
+- Look again (F5) looks for drives again, for example after you plug one in.
+## File Explorer not showing it yet?
 The app tells File Explorer about each change straight away, and new File Explorer windows usually show it at once. If an old icon sticks, press Restart Explorer at the top: it closes and reopens File Explorer and the taskbar (your files and programs aren't touched, but open File Explorer windows close).
 
-EVERYONE ON THIS PC, OR JUST ME
+=== More
+## Everyone on this PC, or just me
 At the bottom, Icons are for chooses where your icons and names are kept:
-Everyone on this PC is the usual Windows way (the one Microsoft describes), so it works for every account on the PC, and it's where icons set by other programs or by hand usually are. Windows asks for admin each time you change something here. Its icons are kept in C:\ProgramData\Drive Icons Setter\Icons, where every account can read them.
-Just me needs no admin and only changes what you see. Its icons are kept in your own settings folder.
+- Everyone on this PC is the usual Windows way (the one Microsoft describes), so it works for every account on the PC, and it's where icons set by other programs or by hand usually are. Windows asks for admin each time you change something here. Its icons are kept in C:\ProgramData\Drive Icons Setter\Icons, where every account can read them.
+- Just me needs no admin and only changes what you see. Its icons are kept in your own settings folder.
 If a letter has an icon in both places, the app tells you under the drive, and Windows may show either one, so it's best to use just one place for each drive.
-
-LOOK
+## Look
 Light, Dark or the same as Windows, at the bottom right. The new look is used the next time the app starts.
-
-WHERE YOUR SETTINGS ARE KEPT
-On this PC in %APPDATA%\Drive Icons Setter: settings.json (the look and who icons are for), the Icons folder with your Just me icons, and a log. About shows the full path. Everyone on this PC icons are in C:\ProgramData\Drive Icons Setter\Icons. Windows reads the settings from HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\DriveIcons (everyone) or HKEY_CURRENT_USER\Software\Classes\Applications\Explorer.exe\Drives (just me). Nothing is sent anywhere.
+## Where your settings are kept
+On this PC in %APPDATA%\Drive Icons Setter: settings.json (the look and who icons are for), the Icons folder with your Just me icons, and a log. About shows the full path. Everyone on this PC icons are in C:\ProgramData\Drive Icons Setter\Icons.
+Windows reads the settings from HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\DriveIcons (everyone) or HKEY_CURRENT_USER\Software\Classes\Applications\Explorer.exe\Drives (just me). Nothing is sent anywhere.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="780" Height="720" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="HelpText" TextWrapping="Wrap" LineHeight="21" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $tb = $w.FindName('HelpText')
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        if ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($line -cmatch '^[A-Z][A-Z ,?]+$') { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
